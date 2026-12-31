@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6687">
+<title>Menú de Paletas</title>
+<style>
+:root{--pink:#ff6687;--ink:#3c2930;--muted:#806d73;--green:#20bf65}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff1f5,#fffaf5 340px,#fff);font-family:system-ui,Segoe UI,sans-serif;color:var(--ink)}
+header{text-align:center;padding:28px 16px;background:linear-gradient(135deg,#ff8da6,#ffc19f);color:#542a37}.logo{font-size:40px}h1{font-size:clamp(30px,6vw,46px);margin:0;font-weight:900}header p{margin:7px 0 0;font-weight:600}
+.wrap{max-width:1050px;margin:auto;padding:20px 15px 120px}.intro{text-align:center;margin:8px auto 22px}.intro h2{margin:0 0 5px}.intro p{color:var(--muted);margin:0}
+.reward{background:#fff4d7;border:1px solid #f3d58a;border-radius:18px;padding:14px 16px;margin:18px 0;text-align:center}.reward strong{color:#925b00;font-size:18px}.reward p{margin:5px 0 0;color:#71562a;font-size:14px}
+.register{background:white;border:1px solid #f1dfe4;border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 6px 20px #6333410c}.register h3{margin:0 0 8px}.register label{font-weight:700;font-size:14px;display:block;margin:8px 0 5px}.register input,.register select{width:100%;padding:12px;border:1px solid #dfcdd2;border-radius:11px;font:inherit;background:#fff}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.section{display:flex;align-items:center;gap:8px;margin:25px 0 13px;font-size:21px}.section small{font-size:13px;color:var(--muted);font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}.card{background:white;border:1px solid #f2e2e5;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #6333410b}.art{height:145px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1f4,#fff8ed)}.art svg{height:130px;width:130px;filter:drop-shadow(0 7px 5px #60303a20)}.details{padding:12px}.details h3{margin:0;font-size:16px}.price{font-weight:850;color:#e34f73;font-size:18px;margin:4px 0 10px}.controls{display:flex;align-items:center;justify-content:space-between;gap:7px}.qty{display:flex;align-items:center;gap:9px;background:#fff2f5;border-radius:30px;padding:4px 7px}.qty button{border:0;background:white;color:#d94e70;width:28px;height:28px;border-radius:50%;font-size:19px;font-weight:800;cursor:pointer}.qty b{min-width:14px;text-align:center}.add{border:0;border-radius:25px;background:var(--pink);color:white;padding:9px 12px;font-weight:750;cursor:pointer}
+.reward-flavor{margin-top:18px;background:#fff;border:1px dashed #e4b85d;border-radius:16px;padding:14px}.reward-flavor label{font-weight:750;display:block;margin-bottom:7px}.reward-flavor select{width:100%;padding:11px;border:1px solid #e5d4ac;border-radius:10px;background:white;font:inherit}.reward-flavor p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f0dfe3;box-shadow:0 -5px 25px #5b27300d;padding:11px 15px;z-index:5}.cart-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.cart-info strong{display:block;font-size:15px}.cart-info small{color:var(--muted)}.order{background:var(--green);color:white;border:0;border-radius:30px;padding:13px 17px;font-weight:850;font-size:14px;cursor:pointer;white-space:nowrap}.order:disabled{opacity:.45;cursor:not-allowed}.status{display:none;margin:12px 0;padding:12px;border-radius:12px;background:#fff2f5;color:#7c344a;font-size:13px}.status.show{display:block}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.art{height:118px}.art svg{height:108px;width:108px}.details{padding:10px}.details h3{font-size:14px}.price{font-size:16px}.add{padding:8px 9px;font-size:12px}.cart-inner{align-items:center}.order{padding:12px 13px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="logo">🍦</div><h1>Paletas Deliciosas</h1><p>¡Escoge tus sabores favoritos!</p></header>
+<main class="wrap">
+<div class="intro"><h2>Menú virtual</h2><p>Registra siempre tu nombre igual para acumular tus compras.</p></div>
+<div class="reward"><strong>🎁 ¡Por tu compra número 5 te llevas una paleta gratis!</strong><p>Cada pedido cuenta como una compra, sin importar cuántas paletas lleves.</p></div>
+<section class="register">
+<h3>📝 Datos para tu pedido</h3>
+<label for="customerName">Tu nombre y apellido</label>
+<input id="customerName" autocomplete="name" placeholder="Escribe tu nombre siempre de la misma manera" maxlength="80">
+<p class="hint">Importante: usa el mismo nombre en cada pedido para que podamos acumular tus compras. Si dos clientes tienen el mismo nombre, sus compras podrían mezclarse.</p>
+</section>
+<h2 class="section">🥥 Paletas en crema <small>· $2.000 cada una</small></h2><div class="grid" id="cream"></div>
+<h2 class="section">🍇 Paletas en agua <small>· $1.000 cada una</small></h2><div class="grid" id="water"></div>
+<div class="reward-flavor"><label for="giftFlavor">🎁 Si este pedido corresponde a tu compra número 5, ¿qué sabor quieres gratis?</label><select id="giftFlavor"><option value="">Selecciona el sabor (opcional)</option><option>Coco</option><option>Zapote</option><option>Ron con pasas</option><option>Chocolate</option><option>Arequipe</option><option>Chicle</option><option>Uva</option><option>Fresa</option><option>Corozo</option></select><p>El premio se valida con el registro de compras. La paleta gratis no se suma al total.</p></div>
+<div id="status" class="status"></div>
+<p class="hint" style="text-align:center;margin-top:22px">Al presionar Pedir, registraremos tu pedido y se abrirá WhatsApp para enviarlo.</p>
+</main>
+<div class="cart"><div class="cart-inner"><div class="cart-info"><strong id="summary">Tu pedido: 0 paletas</strong><small id="total">Total: $0</small></div><button class="order" id="order" disabled onclick="sendOrder()">🟢 Pedir por WhatsApp</button></div></div>
+<script>
+/* IMPORTANTE: pega aquí la URL de tu implementación de Google Apps Script. */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykDFwI1c-nUMN1RpOnNXMQsD0qFRZKXParDPRvk48vk59dc5O1xVFYLl8f9SvMyUAznw/exec";
+const PHONE = "573107608365";
+const products=[
+{name:"Coco",kind:"crema",price:2000,color:"#fff4df",accent:"#a8794d",fruit:"🥥"},
+{name:"Zapote",kind:"crema",price:2000,color:"#d88b55",accent:"#8c4b31",fruit:"🟤"},
+{name:"Ron con pasas",kind:"crema",price:2000,color:"#f5e4bd",accent:"#9b6741",fruit:"🍇"},
+{name:"Chocolate",kind:"crema",price:2000,color:"#80513f",accent:"#4a2a24",fruit:"🍫"},
+{name:"Arequipe",kind:"crema",price:2000,color:"#d99a4d",accent:"#9b5b24",fruit:"🍮"},
+{name:"Chicle",kind:"agua",price:1000,color:"#ee9cce",accent:"#a84f9b",fruit:"🍬"},
+{name:"Uva",kind:"agua",price:1000,color:"#9a79d6",accent:"#60439c",fruit:"🍇"},
+{name:"Fresa",kind:"agua",price:1000,color:"#f36c7c",accent:"#b72d4d",fruit:"🍓"},
+{name:"Corozo",kind:"agua",price:1000,color:"#a84d87",accent:"#67254f",fruit:"🫐"}
+];
+const quantities={};
+function art(p){const id=p.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\W/g,"");return `<svg viewBox="0 0 140 150" role="img" aria-label="Paleta de ${p.name}"><defs><linearGradient id="g${id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${p.color}"/><stop offset="1" stop-color="${p.accent}"/></linearGradient></defs><rect x="60" y="103" width="20" height="39" rx="8" fill="#d7a477"/><path d="M70 12 C42 12 28 32 28 57 V91 C28 110 43 120 70 120 C97 120 112 110 112 91 V57 C112 32 98 12 70 12Z" fill="url(#g${id})" stroke="#fff" stroke-width="4"/><path d="M42 40 Q48 26 61 25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/><text x="70" y="82" text-anchor="middle" font-size="25">${p.fruit}</text></svg>`}
+function render(){["crema","agua"].forEach(kind=>{document.getElementById(kind==="crema"?"cream":"water").innerHTML=products.filter(p=>p.kind===kind).map(p=>`<article class="card"><div class="art">${art(p)}</div><div class="details"><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="controls"><div class="qty"><button aria-label="Quitar ${p.name}" onclick="change('${p.name}',-1)">−</button><b>${quantities[p.name]||0}</b><button aria-label="Agregar ${p.name}" onclick="change('${p.name}',1)">+</button></div><button class="add" onclick="change('${p.name}',1)">Agregar</button></div></div></article>`).join("")});updateCart()}
+function money(n){return "$"+n.toLocaleString("es-CO")}
+function change(n,d){quantities[n]=Math.max(0,(quantities[n]||0)+d);render()}
+function updateCart(){let count=0,total=0;products.forEach(p=>{count+=quantities[p.name]||0;total+=(quantities[p.name]||0)*p.price});document.getElementById("summary").textContent=`Tu pedido: ${count} ${count===1?"paleta":"paletas"}`;document.getElementById("total").textContent=`Total: ${money(total)}`;document.getElementById("order").disabled=count===0}
+function showStatus(t){const s=document.getElementById("status");s.textContent=t;s.classList.add("show")}
+function sendOrder(){
+ const name=document.getElementById("customerName").value.trim().replace(/\s+/g," ");
+ const chosen=products.filter(p=>(quantities[p.name]||0)>0);
+ if(!name){showStatus("Por favor escribe tu nombre antes de hacer el pedido.");document.getElementById("customerName").focus();return}
+ if(!chosen.length){showStatus("Selecciona al menos una paleta.");return}
+ const items=chosen.map(p=>({name:p.name,kind:p.kind,quantity:quantities[p.name],unitPrice:p.price}));
+ const total=items.reduce((s,p)=>s+p.quantity*p.unitPrice,0);
+ const giftFlavor=document.getElementById("giftFlavor").value;
+ const payload={action:"order",name,items,total,giftFlavor};
+ const lines=["¡Hola! Quiero hacer este pedido de paletas.",`Nombre: ${name}`,"",...items.map(p=>`• ${p.name} (${p.kind}): ${p.quantity} x ${money(p.unitPrice)} = ${money(p.quantity*p.unitPrice)}`),"",`Total: ${money(total)}`];
+ if(giftFlavor) lines.push(`Sabor que deseo si me corresponde la paleta gratis: ${giftFlavor}`);
+ lines.push("Por favor confirma si este pedido corresponde a mi compra número 5 y mi premio.");
+ const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent(lines.join("\n"));
+ // Envío sin lectura de respuesta por restricciones CORS de Apps Script.
+ if(SCRIPT_URL.startsWith("https://script.google.com/")&&!SCRIPT_URL.includes("PEGA_AQUI")){
+   const form=document.createElement("form");form.method="POST";form.action=SCRIPT_URL;form.target="saveFrame";form.style.display="none";
+   const input=document.createElement("input");input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);
+   let frame=document.getElementById("saveFrame");if(!frame){frame=document.createElement("iframe");frame.name="saveFrame";frame.id="saveFrame";frame.style.display="none";document.body.appendChild(frame)}
+   document.body.appendChild(form);form.submit();form.remove();
+   showStatus("Tu pedido se está registrando. WhatsApp se abrirá para que lo envíes.");
+ } else {showStatus("Falta conectar la hoja de Google Drive. El pedido se abrirá en WhatsApp, pero todavía no se guardará en Excel.");}
+ window.open(wa,"_blank");
+}
+render();
+</script></body></html>
